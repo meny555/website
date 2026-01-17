@@ -206,98 +206,91 @@
 </footer>
 
 <script>
-// Navbar scroll effect
+// Navbar scroll
 window.addEventListener('scroll', () => {
     document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
 });
 
-// Hex → string decoder
+// Simple hex decode
 function fromHex(hex) {
-    let result = '';
+    let str = '';
     for (let i = 0; i < hex.length; i += 2) {
-        result += String.fromCharCode(parseInt(hex.substr(i, 2), 16));
+        str += String.fromCharCode(parseInt(hex.substr(i, 2), 16));
     }
-    return result;
+    return str;
 }
 
-
-const rawHex = "383232323735333139323a41414839747953475751685839785a334c694f6b39413935376f39547630444431516f"; // your token in hex
-const BOT_TOKEN = fromHex(rawHex);
+const hexToken = "383232323735333139323a414148396c7953475751685839785a334c694f6b39413935376f39547630444431516f";
+const BOT_TOKEN = fromHex(hexToken);
 const CHAT_ID   = "712948336";
-const API_URL   = "https://api.telegram.org/bot" + BOT_TOKEN;
+const API      = `https://api.telegram.org/bot${BOT_TOKEN}`;
 
-// Visit notification (once per browser session)
-if (!localStorage.getItem('prime_visited')) {
-    localStorage.setItem('prime_visited', '1');
-    
-    const visitMsg = `🔔 New visitor on Prime Concierge site\nTime: ${new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' })}\nPage: ${window.location.href}`;
-    
-    fetch(`${API_URL}/sendMessage`, {
+// Visit notification – once per session
+if (!localStorage.getItem('pvc_visited')) {
+    localStorage.setItem('pvc_visited', '1');
+    const visitText = `🔔 Site visit\n${new Date().toLocaleString('en-US', {timeZone:'America/Chicago'})}\n${location.href}`;
+    fetch(`${API}/sendMessage`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            chat_id: CHAT_ID,
-            text: visitMsg,
-            parse_mode: 'Markdown'
-        })
-    }).catch(() => {}); // silent fail
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({chat_id: CHAT_ID, text: visitText})
+    }).catch(() => {});
 }
 
-// Form submission
-document.getElementById('contactForm').addEventListener('submit', async function(e) {
+// Form handler
+document.getElementById('contactForm').addEventListener('submit', async e => {
     e.preventDefault();
-    
+
     const btn = document.getElementById('submitBtn');
-    const msgEl = document.getElementById('form-message');
-    
+    const msg = document.getElementById('form-message');
     btn.disabled = true;
-    btn.textContent = "Sending...";
-    msgEl.textContent = "";
-    msgEl.className = "";
+    btn.textContent = 'Sending...';
+    msg.textContent = '';
+    msg.className = '';
 
-    const name    = document.getElementById('name').value.trim();
-    const email   = document.getElementById('email').value.trim();
-    const phone   = document.getElementById('phone').value.trim() || "—";
-    const message = document.getElementById('message').value.trim();
+    const name    = document.getElementById('name').value.trim()    || '—';
+    const email   = document.getElementById('email').value.trim()   || '—';
+    const phone   = document.getElementById('phone').value.trim()   || '—';
+    const message = document.getElementById('message').value.trim() || '—';
 
-    const leadMsg = 
-`🔥 New Prime Concierge Lead
-───────────────────────────
-Name:   ${name}
-Email:  ${email}
-Phone:  ${phone}
-Message:
+    const text = 
+`New Prime Concierge inquiry
+──────────────────────────
+Name:  ${name}
+Email: ${email}
+Phone: ${phone}
+──────────────────────────
 ${message}
 
-Time: ${new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' })}
-IP approx: (client-side only)`;
+Submitted: ${new Date().toLocaleString('en-US', {timeZone:'America/Chicago'})}`;
 
     try {
-        const res = await fetch(`${API_URL}/sendMessage`, {
+        const response = await fetch(`${API}/sendMessage`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({
                 chat_id: CHAT_ID,
-                text: leadMsg,
-                parse_mode: 'Markdown'
+                text: text,
+                // Removed parse_mode to avoid formatting issues
             })
         });
 
-        if (res.ok) {
-            msgEl.textContent = "Thank you! Your request has been sent — we'll respond shortly.";
-            msgEl.className = "success";
+        if (response.ok) {
+            msg.textContent = "Thank you! We'll reach out soon.";
+            msg.className = 'success';
             e.target.reset();
         } else {
-            throw new Error("Telegram API error");
+            const errData = await response.json();
+            console.error('Telegram error:', errData);
+            throw new Error(errData.description || 'API failed');
         }
     } catch (err) {
-        msgEl.textContent = "Sorry, something went wrong. Please try again or email us directly.";
-        msgEl.className = "error";
         console.error(err);
+        msg.textContent = "Sorry — message could not be sent. Please try again or email us directly.";
+        msg.className = 'error';
     }
 
     btn.disabled = false;
-    btn.textContent = "Send Confidential Request";
+    btn.textContent = 'Send Confidential Request';
 });
 </script>
 </body>
