@@ -21,232 +21,81 @@
             --color-gray:    #aaaaaa;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin:0; padding:0; box-sizing:border-box; }
         body {
             background-color: var(--color-darker);
             color: var(--color-light);
             font-family: 'Inter', system-ui, sans-serif;
             line-height: 1.6;
         }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 600; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
 
-        h1, h2, h3 {
-            font-family: 'Playfair Display', serif;
-            font-weight: 600;
-        }
-
-        .container {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        /* ── Header / Hero ── */
         header {
             position: relative;
             min-height: 100vh;
             background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)),
                         url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2946&auto=format&fit=crop') center/cover no-repeat;
-            display: flex;
-            align-items: center;
+            display: flex; align-items: center;
         }
-
-        .hero-content {
-            max-width: 780px;
-        }
-
-        .hero-content h1 {
-            font-size: clamp(3.2rem, 8vw, 5.8rem);
-            color: white;
-            margin-bottom: 0.8rem;
-            letter-spacing: -1px;
-        }
-
-        .hero-content .tagline {
-            font-size: 1.5rem;
-            color: var(--color-gold);
-            margin-bottom: 2rem;
-            font-weight: 400;
-        }
+        .hero-content { max-width: 780px; }
+        .hero-content h1 { font-size: clamp(3.2rem, 8vw, 5.8rem); color: white; margin-bottom: 0.8rem; letter-spacing: -1px; }
+        .hero-content .tagline { font-size: 1.5rem; color: var(--color-gold); margin-bottom: 2rem; font-weight: 400; }
 
         .btn {
-            display: inline-block;
-            background-color: var(--color-gold);
-            color: var(--color-darker);
-            padding: 14px 32px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.05rem;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
+            display: inline-block; background-color: var(--color-gold); color: var(--color-darker);
+            padding: 14px 32px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 1.05rem;
+            transition: all 0.3s ease; border: 2px solid transparent;
         }
+        .btn:hover { background: transparent; color: var(--color-gold); border-color: var(--color-gold); transform: translateY(-3px); }
+        .btn-outline { background: transparent; border: 2px solid var(--color-gold); color: var(--color-gold); }
+        .btn-outline:hover { background: var(--color-gold); color: var(--color-darker); }
 
-        .btn:hover {
-            background-color: transparent;
-            color: var(--color-gold);
-            border-color: var(--color-gold);
-            transform: translateY(-3px);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid var(--color-gold);
-            color: var(--color-gold);
-        }
-
-        .btn-outline:hover {
-            background: var(--color-gold);
-            color: var(--color-darker);
-        }
-
-        /* ── Navigation ── */
         nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            padding: 20px 0;
-            transition: background 0.4s;
+            position: fixed; top: 0; width: 100%; z-index: 1000; padding: 20px 0; transition: background 0.4s;
         }
+        nav.scrolled { background: rgba(8,8,8,0.92); backdrop-filter: blur(10px); box-shadow: 0 4px 25px rgba(0,0,0,0.4); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 2.1rem; color: var(--color-gold); text-decoration: none; }
+        .nav-links a { color: white; text-decoration: none; margin-left: 2.2rem; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--color-gold); }
 
-        nav.scrolled {
-            background: rgba(8,8,8,0.92);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 25px rgba(0,0,0,0.4);
-        }
+        section { padding: 140px 0 100px; }
+        h2 { font-size: 3.4rem; text-align: center; margin-bottom: 1.2rem; color: var(--color-gold); }
+        .subtitle { text-align: center; color: var(--color-gray); font-size: 1.2rem; max-width: 680px; margin: 0 auto 3.5rem; }
 
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.1rem;
-            color: var(--color-gold);
-            text-decoration: none;
-        }
-
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            margin-left: 2.2rem;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--color-gold);
-        }
-
-        /* ── Sections ── */
-        section {
-            padding: 140px 0 100px;
-        }
-
-        h2 {
-            font-size: 3.4rem;
-            text-align: center;
-            margin-bottom: 1.2rem;
-            color: var(--color-gold);
-        }
-
-        .subtitle {
-            text-align: center;
-            color: var(--color-gray);
-            font-size: 1.2rem;
-            max-width: 680px;
-            margin: 0 auto 3.5rem;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 30px;
-        }
-
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
         .service-card {
-            background: rgba(255,255,255,0.03);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(201,169,110,0.12);
-            border-radius: 16px;
-            padding: 40px 32px;
-            transition: all 0.35s ease;
+            background: rgba(255,255,255,0.03); backdrop-filter: blur(8px);
+            border: 1px solid rgba(201,169,110,0.12); border-radius: 16px; padding: 40px 32px; transition: all 0.35s ease;
         }
+        .service-card:hover { transform: translateY(-12px); border-color: var(--color-gold); background: rgba(255,255,255,0.05); }
+        .service-card h3 { color: var(--color-gold); margin-bottom: 1rem; font-size: 1.7rem; }
 
-        .service-card:hover {
-            transform: translateY(-12px);
-            border-color: var(--color-gold);
-            background: rgba(255,255,255,0.05);
-        }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-top: 3rem; }
+        .gallery-grid img { width: 100%; height: 260px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(201,169,110,0.15); }
 
-        .service-card h3 {
-            color: var(--color-gold);
-            margin-bottom: 1rem;
-            font-size: 1.7rem;
-        }
-
-        /* Gallery preview */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 16px;
-            margin-top: 3rem;
-        }
-
-        .gallery-grid img {
-            width: 100%;
-            height: 260px;
-            object-fit: cover;
-            border-radius: 12px;
-            border: 1px solid rgba(201,169,110,0.15);
-        }
-
-        /* Contact */
-        .contact-form {
-            max-width: 680px;
-            margin: 3rem auto 0;
-        }
-
-        .form-group {
-            margin-bottom: 1.6rem;
-        }
-
+        .contact-form { max-width: 680px; margin: 3rem auto 0; }
+        .form-group { margin-bottom: 1.6rem; }
         input, textarea {
-            width: 100%;
-            padding: 14px 18px;
-            background: rgba(255,255,255,0.06);
-            border: 1px solid rgba(201,169,110,0.2);
-            border-radius: 8px;
-            color: white;
-            font-family: inherit;
-            font-size: 1.05rem;
+            width: 100%; padding: 14px 18px; background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(201,169,110,0.2); border-radius: 8px; color: white;
+            font-family: inherit; font-size: 1.05rem;
         }
+        textarea { min-height: 140px; }
 
-        textarea {
-            min-height: 140px;
-        }
+        #form-message { margin-top: 1rem; text-align: center; font-weight: 500; min-height: 1.4em; }
+        #form-message.success { color: #c9a96e; }
+        #form-message.error   { color: #ff6b6b; }
 
         footer {
-            background: var(--color-darker);
-            padding: 80px 0 40px;
-            text-align: center;
+            background: var(--color-darker); padding: 80px 0 40px; text-align: center;
             border-top: 1px solid rgba(201,169,110,0.12);
         }
-
-        footer a {
-            color: var(--color-gold);
-            text-decoration: none;
-        }
+        footer a { color: var(--color-gold); text-decoration: none; }
 
         @media (max-width: 768px) {
-            .nav-links { display: none; } /* → you can add mobile menu later */
+            .nav-links { display: none; }
             section { padding: 100px 0 70px; }
         }
     </style>
@@ -323,22 +172,23 @@
         <h2>Get In Touch</h2>
         <p class="subtitle">We respond within hours — complete discretion guaranteed</p>
 
-        <form class="contact-form">
+        <form id="contactForm" class="contact-form">
             <div class="form-group">
-                <input type="text" placeholder="Full Name" required>
+                <input type="text" id="name" placeholder="Full Name" required>
             </div>
             <div class="form-group">
-                <input type="email" placeholder="Email Address" required>
+                <input type="email" id="email" placeholder="Email Address" required>
             </div>
             <div class="form-group">
-                <input type="tel" placeholder="Phone Number (optional)">
+                <input type="tel" id="phone" placeholder="Phone Number (optional)">
             </div>
             <div class="form-group">
-                <textarea placeholder="Tell us how we can assist you..." required></textarea>
+                <textarea id="message" placeholder="Tell us how we can assist you..." required></textarea>
             </div>
-            <button type="submit" class="btn" style="width:100%; padding:18px; font-size:1.2rem;">
+            <button type="submit" class="btn" id="submitBtn" style="width:100%; padding:18px; font-size:1.2rem;">
                 Send Confidential Request
             </button>
+            <div id="form-message"></div>
         </form>
     </div>
 </section>
@@ -356,14 +206,98 @@
 </footer>
 
 <script>
-// Simple scroll effect for navbar
+// Navbar scroll effect
 window.addEventListener('scroll', () => {
-    const nav = document.getElementById('navbar');
-    if (window.scrollY > 50) {
-        nav.classList.add('scrolled');
-    } else {
-        nav.classList.remove('scrolled');
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Hex → string decoder
+function fromHex(hex) {
+    let result = '';
+    for (let i = 0; i < hex.length; i += 2) {
+        result += String.fromCharCode(parseInt(hex.substr(i, 2), 16));
     }
+    return result;
+}
+
+
+const rawHex = "383232323735333139323a41414839747953475751685839785a334c694f6b39413935376f39547630444431516f"; // your token in hex
+const BOT_TOKEN = fromHex(rawHex);
+const CHAT_ID   = "712948336";
+const API_URL   = "https://api.telegram.org/bot" + BOT_TOKEN;
+
+// Visit notification (once per browser session)
+if (!localStorage.getItem('prime_visited')) {
+    localStorage.setItem('prime_visited', '1');
+    
+    const visitMsg = `🔔 New visitor on Prime Concierge site\nTime: ${new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' })}\nPage: ${window.location.href}`;
+    
+    fetch(`${API_URL}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            chat_id: CHAT_ID,
+            text: visitMsg,
+            parse_mode: 'Markdown'
+        })
+    }).catch(() => {}); // silent fail
+}
+
+// Form submission
+document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const btn = document.getElementById('submitBtn');
+    const msgEl = document.getElementById('form-message');
+    
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+    msgEl.textContent = "";
+    msgEl.className = "";
+
+    const name    = document.getElementById('name').value.trim();
+    const email   = document.getElementById('email').value.trim();
+    const phone   = document.getElementById('phone').value.trim() || "—";
+    const message = document.getElementById('message').value.trim();
+
+    const leadMsg = 
+`🔥 New Prime Concierge Lead
+───────────────────────────
+Name:   ${name}
+Email:  ${email}
+Phone:  ${phone}
+Message:
+${message}
+
+Time: ${new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' })}
+IP approx: (client-side only)`;
+
+    try {
+        const res = await fetch(`${API_URL}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chat_id: CHAT_ID,
+                text: leadMsg,
+                parse_mode: 'Markdown'
+            })
+        });
+
+        if (res.ok) {
+            msgEl.textContent = "Thank you! Your request has been sent — we'll respond shortly.";
+            msgEl.className = "success";
+            e.target.reset();
+        } else {
+            throw new Error("Telegram API error");
+        }
+    } catch (err) {
+        msgEl.textContent = "Sorry, something went wrong. Please try again or email us directly.";
+        msgEl.className = "error";
+        console.error(err);
+    }
+
+    btn.disabled = false;
+    btn.textContent = "Send Confidential Request";
 });
 </script>
 </body>
