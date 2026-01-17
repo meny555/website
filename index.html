@@ -225,15 +225,17 @@ const BOT_TOKEN = fromHex(hexToken);
 const CHAT_ID   = "712948336";
 const API      = `https://api.telegram.org/bot${BOT_TOKEN}`;
 
-// Visit notification – once per session
-if (!localStorage.getItem('pvc_visited')) {
-    localStorage.setItem('pvc_visited', '1');
-    const visitText = `🔔 Site visit\n${new Date().toLocaleString('en-US', {timeZone:'America/Chicago'})}\n${location.href}`;
+// Visit notification – once per browser session (resets on browser close)
+if (!sessionStorage.getItem('pvc_visited')) {
+    sessionStorage.setItem('pvc_visited', '1');
+    const ua = navigator.userAgent;
+    const ref = document.referrer || 'Direct';
+    const visitText = `🔔 Site visit\nTime: ${new Date().toLocaleString('en-US', {timeZone:'America/Chicago'})}\nPage: ${location.href}\nReferrer: ${ref}\nUser Agent: ${ua}`;
     fetch(`${API}/sendMessage`, {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({chat_id: CHAT_ID, text: visitText})
-    }).catch(() => {});
+    }).catch(err => console.error('Visit alert error:', err));
 }
 
 // Form handler
@@ -251,6 +253,8 @@ document.getElementById('contactForm').addEventListener('submit', async e => {
     const email   = document.getElementById('email').value.trim()   || '—';
     const phone   = document.getElementById('phone').value.trim()   || '—';
     const message = document.getElementById('message').value.trim() || '—';
+    const ua = navigator.userAgent;
+    const ref = document.referrer || 'Direct';
 
     const text = 
 `New Prime Concierge inquiry
@@ -261,7 +265,9 @@ Phone: ${phone}
 ──────────────────────────
 ${message}
 
-Submitted: ${new Date().toLocaleString('en-US', {timeZone:'America/Chicago'})}`;
+Submitted: ${new Date().toLocaleString('en-US', {timeZone:'America/Chicago'})}
+Referrer: ${ref}
+User Agent: ${ua}`;
 
     try {
         const response = await fetch(`${API}/sendMessage`, {
@@ -270,7 +276,6 @@ Submitted: ${new Date().toLocaleString('en-US', {timeZone:'America/Chicago'})}`;
             body: JSON.stringify({
                 chat_id: CHAT_ID,
                 text: text,
-                // Removed parse_mode to avoid formatting issues
             })
         });
 
@@ -284,7 +289,7 @@ Submitted: ${new Date().toLocaleString('en-US', {timeZone:'America/Chicago'})}`;
             throw new Error(errData.description || 'API failed');
         }
     } catch (err) {
-        console.error(err);
+        console.error('Submission error:', err);
         msg.textContent = "Sorry — message could not be sent. Please try again or email us directly.";
         msg.className = 'error';
     }
